@@ -58,4 +58,46 @@
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
+    // =========================================
+  // SCROLL-TRIGGERED REVEAL ANIMATIONS
+  // =========================================
+
+  const revealElements = document.querySelectorAll(
+    ".page-projects .section-header, " +
+    ".page-projects .horizontal-info-track, " +
+    ".page-projects .cta-section"
+  );
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("reveal-on-scroll");
+    });
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -50px 0px"
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+  }
 })();
